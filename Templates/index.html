@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Language Translation Tool</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌍 AI Language Translation Tool</h1>
+
+<form method="POST">
+
+<label>Source Language</label>
+
+<select name="source">
+
+{% for code, language in languages.items() %}
+
+<option value="{{code}}" {% if source==code %}selected{% endif %}>
+{{language}}
+</option>
+
+{% endfor %}
+
+</select>
+
+<button type="button" class="swap-btn" onclick="swapLanguages()">
+
+🔄 Swap Languages
+
+</button>
+
+<label>Target Language</label>
+
+<select name="target">
+
+{% for code, language in languages.items() %}
+
+<option value="{{code}}" {% if target==code %}selected{% endif %}>
+{{language}}
+</option>
+
+{% endfor %}
+
+</select>
+
+<label>Enter Text</label>
+
+<textarea
+name="text"
+rows="6"
+placeholder="Type your text here..."
+required>{{text}}</textarea>
+
+<button type="submit">
+
+Translate
+
+</button>
+
+</form>
+
+{% if translated_text %}
+
+<div class="output">
+
+<h2>Translated Text</h2>
+
+<textarea
+id="result"
+rows="6"
+readonly>{{translated_text}}</textarea>
+
+<button onclick="copyText()">
+
+📋 Copy Translation
+
+</button>
+
+</div>
+
+{% endif %}
+
+<footer>
+
+© 2026 Ajay Kumar | CodeAlpha Internship Project
+
+</footer>
+
+</div>
+
+<script>
+
+function copyText(){
+
+let copy=document.getElementById("result");
+
+copy.select();
+
+copy.setSelectionRange(0,99999);
+
+navigator.clipboard.writeText(copy.value);
+
+alert("Copied Successfully!");
+
+}
+
+function swapLanguages(){
+
+let source=document.getElementsByName("source")[0];
+
+let target=document.getElementsByName("target")[0];
+
+let temp=source.value;
+
+source.value=target.value;
+
+target.value=temp;
+
+}
+
+</script>
+
+</body>
+
+</html>
